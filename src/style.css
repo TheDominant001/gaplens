@@ -1,0 +1,74 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#153a34;--muted:#596e67;--line:#d9e0d7;--lime:#caf78b}
+body{margin:0;background:#f4f5ef;color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1100px,92%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.nav,.row,.heading,.actions,.brand,.legend,.legend span{display:flex;align-items:center;gap:12px}
+.nav,.row,.heading{justify-content:space-between}
+.nav{padding:17px 0}
+.brand{font-size:24px;font-weight:750;letter-spacing:-1px}
+button,input,select{border:1px solid #ced7ce;color:var(--ink);font:inherit;border-radius:9px;background:white;padding:9px 14px}
+button{font-size:14px;font-weight:600;cursor:pointer}
+button:hover{background:#e7f5d8}
+button:disabled{opacity:.45;cursor:default}
+.dark{background:var(--ink);color:white;border-color:var(--ink)}
+.dark:hover{background:#265c50}
+.heading{margin:36px 0 8px;align-items:end}
+.eyebrow,.data strong,th,.caption,footer{font:600 12px/1.5 Consolas,monospace;letter-spacing:.05em}
+h1{font:normal clamp(44px,5vw,68px)/1.1 Georgia,serif;letter-spacing:-.055em;margin:6px 0 8px}
+p{margin:0;color:var(--muted)}
+.data{text-align:right;display:grid;justify-items:end;gap:6px;color:var(--muted);font-size:13px}
+.data strong{color:var(--ink);background:#e2edce;border-radius:6px;padding:4px 10px;overflow-wrap:anywhere;max-width:250px}
+summary{font-size:14px;font-weight:600;cursor:pointer;width:fit-content}
+details p{max-width:84ch;margin:12px 0}
+#error{background:#ffe3d6;color:#842b16;padding:12px;margin:12px 0;border-radius:8px}
+form,.results{background:white;border-radius:16px;border:1px solid var(--line)}
+form{margin:20px 0 16px;display:grid;grid-template-columns:repeat(3,1fr) 1.35fr;gap:20px;padding:18px 24px}
+label{font-size:13px;font-weight:600;min-width:0}
+input,select{display:block;width:100%;font-size:16px;margin-top:6px;padding:8px 12px;height:42px}
+.check{display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;padding-top:20px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink);margin:0}
+.plot{background:#102f2b;color:#fff;border-radius:18px;padding:26px 32px 20px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;color:#bdd0c8;font-size:14px}
+.stats div+div{padding-left:12%;border-left:1px solid #38554e}
+.stats b{font-size:clamp(24px,3vw,42px);font-weight:500;display:block;letter-spacing:-.045em;color:white;line-height:1.25;margin-top:5px}
+#median{color:var(--lime)}
+.legend{margin:24px 0 8px;font-size:13px;gap:22px;flex-wrap:wrap}
+.legend span{gap:8px}
+i{width:22px;height:3px;background:var(--lime)}
+.legend span+span i{background:#76aaa1;height:2px}
+#highlight{color:#ffbc85}
+#chart{min-height:230px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center}
+#chart svg{display:block;overflow:visible}
+.caption{color:#b3c9bf;font-weight:400;letter-spacing:0}
+.results{margin-top:16px;overflow:hidden}
+.row{padding:18px 24px}
+h2{margin:0;font-size:21px;letter-spacing:-.04em}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}
+th,td{padding:12px 18px;border-bottom:1px solid #e8ece6}
+th{background:#f8faf6;text-transform:uppercase;color:var(--muted)}
+td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
+td:first-child,td:last-child{font-weight:650}
+tbody tr:hover,tbody tr:focus{background:#f2f8e9}
+.up{color:#047058}.down{color:#a73e20}
+.foot,footer{color:var(--muted);font-size:13px}
+footer{text-align:center;margin:24px 0;font-weight:400}
+@media(max-width:800px){
+  form{grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+  .heading{align-items:start;flex-direction:column;margin-top:22px}
+  .data{display:flex;align-items:center;text-align:left;flex-wrap:wrap;margin:6px 0}
+  .plot,.row{padding:16px}
+  .stats{font-size:12px}.stats div+div{padding-left:9px}
+  .check{justify-content:start;font-size:13px}
+  .actions,.brand{gap:6px}.brand{font-size:20px}
+  button{font-size:12px;padding:9px 10px}
+  .legend{gap:10px;font-size:12px}.legend span:empty{display:none}
+}
+@media(max-width:450px){
+  .stats{font-size:11px}.stats b{font-size:21px}
+  .stats div{padding-right:6px}.brand svg{width:26px}
+  input[type=checkbox]{flex-shrink:0}label{font-size:12px}
+  .nav button{padding:8px}.actions{gap:4px}.foot{font-size:12px}
+}
