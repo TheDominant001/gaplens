@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GapLens · Event study</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#153a34"/><path d="M7 24V16H11V24ZM15 21V10H19V21ZM23 16V6H27V16Z" fill="#caf78b"/></svg>GapLens</div>
+  <div class="actions"><button id="demo">Reset demo</button><button class="dark" id="import">↑ &nbsp; Import CSV</button><input type="file" id="file" accept=".csv,text/csv" hidden></div>
+</div></header>
+<main class="wrap">
+  <div class="heading"><div><div class="eyebrow">EVENT STUDY &nbsp; / &nbsp; DAILY BARS</div>
+  <h1>After the gap</h1><p>How did prices move after a gap up on unusually high volume?</p></div>
+  <div class="data"><strong id="source"></strong><span id="meta"></span></div></div>
+  <details><summary>CSV format &amp; methodology</summary>
+    <p>Use one row per session with <code>symbol,date,open,close,volume</code>. Dates use YYYY-MM-DD. Omit symbol for a single series. Extra columns are ignored. Use consistent split adjustments and check for missing sessions. All data stays in this browser.</p>
+    <p>Gap is measured from the prior close to the event open. Relative volume compares the full event day with the previous 10 sessions’ median. Returns start at the next open and end at each following close. Day 1 is the entry session. The chart shows pointwise medians across events with complete windows.</p>
+    <p>Overlap filtering keeps the first window per symbol, then skips entries through its exit. Results exclude costs and dividends. Different symbols may move together. This is a descriptive study, with no control group or portfolio simulation.</p>
+    <button id="example">Download example CSV ↓</button>
+  </details>
+  <div role="alert" id="error" hidden></div>
+  <form id="filters">
+    <label>Minimum gap (%)<input id="gap" type="number" min="0" step="any" value="3" required></label>
+    <label>Minimum volume (×)<input id="volume" type="number" min="0" step="any" value="1.5" required></label>
+    <label>Holding period<select id="horizon"><option value="1">1 session</option><option value="3">3 sessions</option><option value="5" selected>5 sessions</option><option value="10">10 sessions</option><option value="20">20 sessions</option></select></label>
+    <label class="check"><input id="skip" type="checkbox" checked>Skip overlapping windows</label>
+  </form>
+  <section class="plot">
+    <div class="stats" aria-live="polite"><div>Matching events<b id="count"></b></div><div>Median return<b id="median"></b></div><div>Positive returns<b id="positive"></b></div></div>
+    <div class="legend"><span><i></i>Median path</span><span><i></i>Individual events</span><span id="highlight"></span></div>
+    <div id="chart"></div>
+    <div class="caption" id="caption"></div>
+  </section>
+  <section class="results">
+    <div class="row"><h2>Event log</h2><button id="export">Export CSV ↓</button></div>
+    <div class="scroll"><table><thead><tr><th>Symbol</th><th>Event date</th><th>Gap</th><th>Volume</th><th>Entry open</th><th>Exit close</th><th>Return</th></tr></thead><tbody id="body"></tbody></table></div>
+    <div class="row foot"><span id="range"></span><div class="actions"><button id="prev">← Previous</button><button id="next">Next →</button></div></div>
+  </section>
+  <footer>GapLens &nbsp; / &nbsp; Local research tool · No uploads · No live market data</footer>
+</main>
+<script src="src/study.js"></script>
+<script src="src/sample.js"></script>
+<script src="src/app.js"></script>
+</body></html>
