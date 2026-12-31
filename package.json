@@ -1,0 +1,12 @@
+{
+  "name": "gaplens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline daily-bar event studies for gap-ups on elevated volume",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.js",
+    "demo": "node cli.js examples/demo.csv --csv"
+  },
+  "engines": { "node": ">=20" }
+}
